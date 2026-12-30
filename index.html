@@ -372,7 +372,6 @@ transition:.3s;
 border-color:#D97706;
 color:#D97706;
 }
-
 /* SLIDER CONTROLS */
 
 .hero-controls {
@@ -568,6 +567,41 @@ font-size:41px;
 
 }
 
+
+/* OWNER + INDUSTRY AUTO PHOTO SHOWCASE */
+.industry-showcase{
+  padding:88px 6%;
+  background:#090D16;
+  color:#F8FAFC;
+}
+.industry-showcase-inner{max-width:1240px;margin:0 auto}
+.industry-showcase-head{text-align:center;margin:0 auto 34px;max-width:760px}
+.industry-showcase-kicker{color:#D97706;font-size:11px;font-weight:900;letter-spacing:3px}
+.industry-showcase-head h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(38px,6vw,66px);line-height:.98;margin:12px 0}
+.industry-showcase-head h2 span{color:#D97706}
+.industry-showcase-head p{color:#94A3B8;line-height:1.7}
+.industry-carousel{position:relative;max-width:1080px;margin:auto;border:1px solid rgba(217,119,6,.45);border-radius:18px;overflow:hidden;background:#111827;box-shadow:0 25px 70px rgba(0,0,0,.4)}
+.industry-carousel-track{position:relative;height:clamp(260px,48vw,560px)}
+.industry-carousel-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .85s ease,visibility .85s}
+.industry-carousel-slide.active{opacity:1;visibility:visible}
+.industry-carousel-slide img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.025);transition:transform 6s ease}
+.industry-carousel-slide.active img{transform:scale(1)}
+.industry-carousel-slide:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(3,7,18,.88))}
+.industry-carousel-caption{position:absolute;z-index:2;left:clamp(18px,4vw,42px);right:20px;bottom:clamp(18px,4vw,38px)}
+.industry-carousel-caption small{color:#FBBF24;font-weight:900;letter-spacing:2px;font-size:10px}
+.industry-carousel-caption h3{font-family:'Barlow Condensed',sans-serif;font-size:clamp(27px,4vw,43px);margin-top:5px}
+.industry-carousel-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px}
+.industry-carousel-btn{width:42px;height:42px;border:1px solid rgba(217,119,6,.65);border-radius:50%;background:#111827;color:#fff;font-size:20px;cursor:pointer}
+.industry-carousel-btn:hover{background:#D97706;color:#090D16}
+.industry-carousel-dots{display:flex;gap:8px;align-items:center}
+.industry-carousel-dot{width:8px;height:8px;border:0;border-radius:20px;background:#475569;cursor:pointer;transition:all .25s}
+.industry-carousel-dot.active{width:25px;background:#D97706}
+@media(max-width:640px){
+ .industry-showcase{padding:62px 5%}
+ .industry-carousel{border-radius:13px}
+ .industry-carousel-track{height:300px}
+}
+
 </style>
 </head>
 
@@ -638,8 +672,7 @@ KOREAN COATING TECH &nbsp; | &nbsp;
 </defs>
 
 <circle cx="50" cy="50" r="47" fill="#111827" stroke="#64748B" stroke-width="2"/>
-
-<circle cx="50" cy="50" r="40" fill="none" stroke="#334155" stroke-width="1"/>
+ <circle cx="50" cy="50" r="40" fill="none" stroke="#334155" stroke-width="1"/>
 
 <!-- ROOF -->
 
@@ -938,7 +971,6 @@ PART 2: WELCOME & KOREAN COATING TECHNOLOGY
 ========================================== -->
 
 <style>
-
 /* SECTION COMMON */
 
 .section-padding {
@@ -1209,9 +1241,8 @@ PART 2: WELCOME & KOREAN COATING TECHNOLOGY
     color:#CBD5E1;
     font-size:12px;
     line-height:1.8;
-}
-
-/* STEEL PARTNERS */
+    }
+    /* STEEL PARTNERS */
 
 .partners-section {
     padding:65px 7%;
@@ -1473,8 +1504,7 @@ src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fi
 alt="Sirsa Steel Industry manufacturing and steel production">
 
 <div class="welcome-image-frame"></div>
-
-<div class="welcome-badge">
+    <div class="welcome-badge">
 
 <strong>ENGINEERED</strong>
 
@@ -1702,9 +1732,7 @@ Premium appearance, precision manufacturing and dependable steel solutions for r
 </div>
 
 </section>
-
-
-<!-- ==========================================
+    <!-- ==========================================
 TRUSTED STEEL PARTNERS
 ========================================== -->
 
@@ -1882,328 +1910,7 @@ Steel is recyclable and can offer long-term value through durability, reduced re
 </div>
 
 </section>
-
-
-<!-- ==========================================
-PART 3: INTERACTIVE 3D PRODUCT STUDIO
-========================================== -->
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-
-<style>
-
-/* 3D STUDIO */
-
-.studio-section {
-    padding:100px 6%;
-    background:#F8FAFC;
-    color:#090D16;
-    overflow:hidden;
-}
-
-.studio-container {
-    max-width:1450px;
-    margin:auto;
-}
-
-.studio-heading {
-    text-align:center;
-    margin-bottom:45px;
-}
-
-.studio-heading .section-label {
-    justify-content:center;
-}
-
-.studio-heading h2 {
-    font-family:'Barlow Condensed',sans-serif;
-    font-size:clamp(40px,6vw,70px);
-    font-weight:900;
-    line-height:1;
-    text-transform:uppercase;
-}
-
-.studio-heading h2 span {
-    color:#DC2626;
-}
-
-.studio-heading p {
-    color:#64748B;
-    font-size:13px;
-    line-height:1.8;
-    max-width:600px;
-    margin:18px auto 0;
-}
-
-/* STUDIO MAIN CARD */
-
-.studio-card {
-    background:#FFFFFF;
-    border:1px solid #E2E8F0;
-    box-shadow:0 20px 70px rgba(15,23,42,.08);
-}
-
-.studio-topbar {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:22px 25px;
-    border-bottom:1px solid #E2E8F0;
-    gap:15px;
-}
-
-.studio-product-name {
-    font-family:'Barlow Condensed',sans-serif;
-    font-size:25px;
-    font-weight:900;
-}
-
-.studio-status {
-    font-size:10px;
-    letter-spacing:1px;
-    font-weight:800;
-    color:#15803D;
-}
-
-.studio-status span {
-    display:inline-block;
-    width:7px;
-    height:7px;
-    background:#22C55E;
-    border-radius:50%;
-    margin-right:7px;
-}
-
-/* PRODUCT TABS */
-
-.studio-tabs {
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    border-bottom:1px solid #E2E8F0;
-}
-
-.studio-tab {
-    padding:20px 12px;
-    border:0;
-    background:#F8FAFC;
-    color:#475569;
-    font-size:12px;
-    font-weight:800;
-    border-right:1px solid #E2E8F0;
-    transition:.3s;
-}
-
-.studio-tab:last-child {
-    border-right:0;
-}
-
-.studio-tab:hover {
-    background:#FEE2E2;
-    color:#DC2626;
-}
-
-.studio-tab.active {
-    background:#090D16;
-    color:#FFFFFF;
-    border-bottom:3px solid #DC2626;
-}
-
-/* 3D CANVAS */
-
-.studio-canvas-wrap {
-    height:570px;
-    position:relative;
-    background:#FFFFFF;
-    overflow:hidden;
-    touch-action:pan-y;
-}
-
-#steel3DCanvas {
-    width:100%;
-    height:100%;
-    display:block;
-    outline:none;
-    touch-action:none;
-}
-
-.studio-canvas-label {
-    position:absolute;
-    top:22px;
-    left:22px;
-    z-index:5;
-    background:#FFFFFF;
-    border:1px solid #E2E8F0;
-    padding:10px 14px;
-    font-size:9px;
-    font-weight:800;
-    letter-spacing:2px;
-    color:#64748B;
-    pointer-events:none;
-}
-
-.studio-reset {
-    position:absolute;
-    bottom:20px;
-    right:20px;
-    z-index:5;
-    border:1px solid #CBD5E1;
-    background:white;
-    color:#090D16;
-    padding:12px 18px;
-    font-size:10px;
-    font-weight:800;
-    transition:.3s;
-}
-
-.studio-reset:hover {
-    background:#090D16;
-    color:white;
-}
-
-.studio-instructions {
-    position:absolute;
-    bottom:22px;
-    left:22px;
-    z-index:5;
-    color:#64748B;
-    font-size:10px;
-    pointer-events:none;
-}
-
-/* COATING SELECTOR */
-
-.coating-panel {
-    padding:28px;
-    background:#FFFFFF;
-    border-top:1px solid #E2E8F0;
-}
-
-.coating-title {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:20px;
-    gap:10px;
-}
-
-.coating-title h3 {
-    font-size:13px;
-    font-weight:900;
-    letter-spacing:1px;
-}
-
-.coating-title span {
-    color:#64748B;
-    font-size:10px;
-}
-
-.coating-options {
-    display:flex;
-    flex-wrap:wrap;
-    gap:13px;
-}
-
-.coating-btn {
-    display:flex;
-    align-items:center;
-    gap:9px;
-    padding:11px 15px;
-    background:white;
-    border:1px solid #E2E8F0;
-    color:#334155;
-    font-size:10px;
-    font-weight:800;
-    transition:.3s;
-}
-
-.coating-btn:hover,
-.coating-btn.active {
-    border-color:#DC2626;
-    color:#DC2626;
-    background:#FEF2F2;
-}
-
-.coating-swatch {
-    width:19px;
-    height:19px;
-    border-radius:50%;
-    border:1px solid #CBD5E1;
-    flex-shrink:0;
-}
-
-.studio-bottom-note {
-    background:#F8FAFC;
-    padding:16px 25px;
-    border-top:1px solid #E2E8F0;
-    color:#64748B;
-    font-size:10px;
-    line-height:1.8;
-}
-
-/* RESPONSIVE */
-
-@media(max-width:700px) {
-
-    .studio-section {
-        padding:70px 4%;
-    }
-
-    .studio-topbar {
-        padding:17px;
-    }
-
-    .studio-product-name {
-        font-size:19px;
-    }
-
-    .studio-tabs {
-        grid-template-columns:1fr;
-    }
-
-    .studio-tab {
-        padding:15px;
-        text-align:left;
-        border-right:0;
-        border-bottom:1px solid #E2E8F0;
-    }
-
-    .studio-canvas-wrap {
-        height:430px;
-    }
-
-    .studio-instructions {
-        font-size:8px;
-        bottom:15px;
-        left:12px;
-    }
-
-    .studio-reset {
-        bottom:12px;
-        right:12px;
-        padding:10px 12px;
-        font-size:9px;
-    }
-
-    .coating-panel {
-        padding:20px 15px;
-    }
-
-    .coating-options {
-        gap:9px;
-    }
-
-    .coating-btn {
-        padding:10px;
-        font-size:9px;
-    }
-
-}
-
-</style>
-
-
-<!-- ==========================================
+ <!-- ==========================================
 3D PRODUCT STUDIO HTML
 ========================================== -->
 
@@ -2391,10 +2098,8 @@ Jet Black
 
 </div>
 
-</section>
-
-
-<!-- ==========================================
+</section>  
+  <!-- ==========================================
 THREE.JS 3D ENGINE
 ========================================== -->
 
@@ -3174,10 +2879,8 @@ animate();
 
 })();
 
-</script>
-
-
-<!-- ==========================================
+    </script>  
+ <!-- ==========================================
 PART 4: PRODUCTS, MACHINERY, VIDEOS & OWNER
 ========================================== -->
 
@@ -3432,13 +3135,16 @@ PART 4: PRODUCTS, MACHINERY, VIDEOS & OWNER
 
 .machine-tag {
     position:absolute;
-    z-index:2;
-    left:20px;
-    bottom:18px;
-    color:#FBBF24;
-    font-size:9px;
+    z-index:2;   
+        top:18px;
+    left:18px;
+    background:#D97706;
+    color:#090D16;
+    padding:9px 14px;
+    font-size:10px;
     font-weight:900;
-    letter-spacing:2px;
+    letter-spacing:1px;
+    text-transform:uppercase;
 }
 
 .machine-content {
@@ -3447,1778 +3153,1514 @@ PART 4: PRODUCTS, MACHINERY, VIDEOS & OWNER
 
 .machine-content h3 {
     font-family:'Barlow Condensed',sans-serif;
-    font-size:29px;
+    font-size:28px;
     font-weight:900;
+    text-transform:uppercase;
+    color:#FFFFFF;
 }
 
 .machine-content p {
     color:#94A3B8;
     font-size:12px;
-    line-height:1.9;
+    line-height:1.8;
     margin-top:10px;
 }
 
 
 /* FACTORY VIDEO SECTION */
 
-.factory-videos {
-    margin-top:100px;
-}
-
-.video-heading {
-    margin-bottom:35px;
-}
-
-.video-heading h3 {
-    font-family:'Barlow Condensed',sans-serif;
-    font-size:38px;
-    font-weight:900;
-    text-transform:uppercase;
-}
-
-.video-heading h3 span {
-    color:#DC2626;
-}
-
-.video-heading p {
-    color:#94A3B8;
-    font-size:12px;
-    margin-top:10px;
-}
-
-.video-grid {
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:20px;
-}
-
-.video-card {
-    background:#111827;
-    border:1px solid rgba(255,255,255,.09);
-    overflow:hidden;
-}
-
-.video-card video {
-    width:100%;
-    aspect-ratio:16/10;
-    display:block;
-    background:#000;
-    object-fit:contain;
-}
-
-.video-info {
-    padding:17px;
-}
-
-.video-info h4 {
-    font-family:'Barlow Condensed',sans-serif;
-    font-size:21px;
-    font-weight:800;
-}
-
-.video-info p {
-    color:#94A3B8;
-    font-size:10px;
-    margin-top:6px;
-    line-height:1.7;
-}
-
-.instagram-row {
-    margin-top:35px;
-    display:flex;
-    justify-content:center;
-}
-
-.instagram-btn {
-    display:inline-flex;
-    align-items:center;
-    gap:12px;
-    padding:16px 25px;
-    background:linear-gradient(100deg,#DC2626,#9333EA);
-    color:white;
-    font-size:11px;
-    font-weight:900;
-    letter-spacing:1px;
-    transition:.3s;
-}
-
-.instagram-btn:hover {
-    transform:translateY(-4px);
-    box-shadow:0 12px 30px rgba(220,38,38,.25);
-}
-
-
-/* OWNER SECTION */
-
-.owner-section {
-    padding:100px 6%;
+.factory-video-section {
     background:#F8FAFC;
     color:#090D16;
+    padding:90px 6%;
 }
 
-.owner-container {
-    max-width:1100px;
+.factory-video-container {
+    max-width:1400px;
     margin:auto;
 }
 
-.owner-card {
-    display:grid;
-    grid-template-columns:.85fr 1.15fr;
-    background:#090D16;
-    border:1px solid #D97706;
-    box-shadow:0 25px 70px rgba(15,23,42,.15);
-    overflow:hidden;
+.factory-video-heading {
+    text-align:center;
+    margin-bottom:45px;
 }
 
-.owner-image {
-    min-height:430px;
-    position:relative;
-    overflow:hidden;
-    background:#111827;
-}
-
-.owner-image img {
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    position:absolute;
-    inset:0;
-}
-
-.owner-image::after {
-    content:"";
-    position:absolute;
-    inset:0;
-    background:linear-gradient(0deg,rgba(9,13,22,.6),transparent 50%);
-}
-
-.owner-content {
-    padding:55px 45px;
-    color:white;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-}
-
-.owner-label {
-    color:#D97706;
-    font-size:10px;
-    font-weight:900;
-    letter-spacing:3px;
-}
-
-.owner-content h2 {
+.factory-video-heading h2 {
     font-family:'Barlow Condensed',sans-serif;
-    font-size:clamp(37px,5vw,58px);
+    font-size:clamp(38px,6vw,65px);
     font-weight:900;
-    line-height:1;
-    margin-top:20px;
     text-transform:uppercase;
 }
 
-.owner-content h2 span {
-    color:#D97706;
+.factory-video-heading h2 span {
+    color:#DC2626;
 }
 
-.owner-divider {
-    width:65px;
-    height:3px;
-    background:#DC2626;
-    margin:25px 0;
-}
-
-.owner-content p {
-    color:#CBD5E1;
+.factory-video-heading p {
+    color:#64748B;
     font-size:13px;
-    line-height:2;
+    line-height:1.8;
+    margin-top:12px;
 }
 
-.owner-position {
-    margin-top:30px;
-    padding:18px;
-    border-left:3px solid #D97706;
-    background:rgba(255,255,255,.05);
+.factory-video-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
 }
 
-.owner-position strong {
+.factory-video-card {
+    background:#FFFFFF;
+    border:1px solid #E2E8F0;
+    overflow:hidden;
+}
+
+.factory-video-card video {
+    width:100%;
+    aspect-ratio:16/9;
     display:block;
+    background:#090D16;
+    object-fit:cover;
+}
+
+.factory-video-info {
+    padding:20px;
+}
+
+.factory-video-info h3 {
     font-family:'Barlow Condensed',sans-serif;
-    font-size:23px;
-    letter-spacing:1px;
+    font-size:25px;
+    font-weight:900;
 }
 
-.owner-position span {
-    color:#94A3B8;
-    font-size:10px;
-    display:block;
-    margin-top:5px;
+.factory-video-info p {
+    color:#64748B;
+    font-size:12px;
+    line-height:1.8;
+    margin-top:8px;
 }
 
 
-/* RESPONSIVE */
+/* RESPONSIVE DESIGN */
 
 @media(max-width:900px) {
-
     .products-grid {
         grid-template-columns:repeat(2,1fr);
-    }
-
-    .video-grid {
-        grid-template-columns:repeat(2,1fr);
-    }
-
-    .owner-card {
-        grid-template-columns:1fr 1fr;
-    }
-
-}
-
-@media(max-width:600px) {
-
-    .products-section,
-    .machinery-section,
-    .owner-section {
-        padding:70px 5%;
-    }
-
-    .products-grid {
-        grid-template-columns:1fr;
-        gap:18px;
-    }
-
-    .product-image {
-        height:230px;
     }
 
     .machinery-grid {
         grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:600px) {
+    .products-section,
+    .machinery-section,
+    .factory-video-section {
+        padding:65px 5%;
+    }
+
+    .products-grid,
+    .factory-video-grid {
+        grid-template-columns:1fr;
+    }
+
+    .product-image {
+        height:220px;
     }
 
     .machine-image {
         height:230px;
     }
 
-    .factory-videos {
-        margin-top:70px;
+    .product-content {
+        padding:20px;
     }
-
-    .video-grid {
-        grid-template-columns:1fr;
-    }
-
-    .owner-card {
-        grid-template-columns:1fr;
-    }
-
-    .owner-image {
-        min-height:350px;
-    }
-
-    .owner-content {
-        padding:35px 25px;
-    }
-
 }
 
 </style>
 
 
 <!-- ==========================================
-PRODUCT SHOWCASE
+MACHINERY SECTION
+========================================== -->
+
+<section class="machinery-section" id="machinery">
+
+    <div class="machinery-container">
+
+        <div class="machinery-heading">
+            <div class="section-label">
+                OUR MANUFACTURING
+            </div>
+
+            <h2>
+                ADVANCED <span>MACHINERY</span>
+            </h2>
+
+            <p>
+                Our manufacturing facility uses specialised
+                machinery and production processes to support
+                precision, consistency and quality.
+            </p>
+        </div>
+
+        <div class="machinery-grid">
+
+            <article class="machine-card">
+
+                <div class="machine-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1200&q=85"
+                        alt="Industrial steel manufacturing machinery"
+                        loading="lazy"
+                    >
+
+                    <span class="machine-tag">
+                        Manufacturing
+                    </span>
+                </div>
+
+                <div class="machine-content">
+                    <h3>Steel Manufacturing Setup</h3>
+
+                    <p>
+                        Industrial production equipment used
+                        in steel processing and manufacturing.
+                    </p>
+                </div>
+
+            </article>
+
+
+            <article class="machine-card">
+
+                <div class="machine-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=85"
+                        alt="Industrial engineering and production equipment"
+                        loading="lazy"
+                    >
+
+                    <span class="machine-tag">
+                        Engineering
+                    </span>
+                </div>
+
+                <div class="machine-content">
+                    <h3>Precision Engineering</h3>
+
+                    <p>
+                        Equipment and engineering processes
+                        supporting accurate industrial production.
+                    </p>
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+FACTORY VIDEO SECTION
+========================================== -->
+
+<section class="factory-video-section" id="factory-videos">
+
+    <div class="factory-video-container">
+
+        <div class="factory-video-heading">
+            <h2>
+                INSIDE OUR <span>FACTORY</span>
+            </h2>
+
+            <p>
+                Explore our manufacturing environment
+                and learn more about our work.
+            </p>
+        </div>
+
+        <div class="factory-video-grid">
+
+            <article class="factory-video-card">
+
+                <video controls playsinline preload="metadata">
+                </video>
+
+                <div class="factory-video-info">
+                    <h3>Factory Overview</h3>
+
+                    <p>
+                        A closer look at our industrial facility
+                        and manufacturing environment.
+                    </p>
+                </div>
+
+            </article>
+
+
+            <article class="factory-video-card">
+
+                <video controls playsinline preload="metadata">
+                </video>
+
+                <div class="factory-video-info">
+                    <h3>Production Process</h3>
+
+                    <p>
+                        Explore the different stages of
+                        our steel manufacturing operations.
+                    </p>
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+    <!-- ==========================================
+PART 12: PRODUCTS SECTION
 ========================================== -->
 
 <section class="products-section" id="products">
 
-<div class="products-container">
+    <div class="products-container">
 
-<div class="products-heading">
+        <div class="products-heading">
 
-<div class="section-label">
+            <div class="section-label">
+                WHAT WE MANUFACTURE
+            </div>
 
-OUR PRODUCT COLLECTION
+            <h2>
+                OUR <span>PRODUCTS</span>
+            </h2>
 
-</div>
+            <p>
+                Explore our range of steel products designed
+                for quality, durability and reliable performance.
+            </p>
 
-<h2>
+        </div>
 
-ENGINEERED FOR <span>EXCELLENCE</span>
 
-</h2>
+        <div class="products-grid">
 
-<p>
+            <!-- PRODUCT 1 -->
 
-Explore our range of premium steel door frames, Korean wood-finish windows, louver systems and customized steel solutions.
+            <article class="product-card">
 
-</p>
+                <div class="product-image">
 
-</div>
+                    <img
+                        src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=85"
+                        alt="Steel door frame"
+                        loading="lazy"
+                    >
 
+                    <span class="product-number">01</span>
 
-<div class="products-grid">
+                </div>
 
+                <div class="product-content">
 
-<!-- PRODUCT 1 -->
+                    <span class="product-category">
+                        STEEL FRAME
+                    </span>
 
-<div class="product-card">
+                    <h3>GI Door Frames</h3>
 
-<div class="product-image">
+                    <p>
+                        Galvanised iron door frames designed
+                        for dependable use in residential
+                        and commercial spaces.
+                    </p>
 
-<img
-id="img-prod1"
-src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=85"
-alt="PPGI and GI steel door frames">
+                    <div class="product-footer">
 
-<span class="product-number">PRODUCT 01</span>
+                        <a
+                            class="product-whatsapp"
+                            href="https://wa.me/919416716161?text=Hello%2C%20I%20want%20to%20enquire%20about%20GI%20Door%20Frames."
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            ENQUIRE NOW →
+                        </a>
 
-</div>
+                    </div>
 
-<div class="product-content">
+                </div>
 
-<div class="product-category">DOOR FRAME COLLECTION</div>
+            </article>
 
-<h3>PPGI & GI Door Chaukhats</h3>
 
-<p>
+            <!-- PRODUCT 2 -->
 
-Precision-formed galvanized steel door frames for residential and commercial construction projects.
+            <article class="product-card">
 
-</p>
+                <div class="product-image">
 
-<div class="product-footer">
+                    <img
+                        src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85"
+                        alt="Steel window design"
+                        loading="lazy"
+                    >
 
-<a class="product-whatsapp"
-href="https://wa.me/919416716161?text=I%20want%20rates%20for%20PPGI%20and%20GI%20Door%20Chaukhats"
-target="_blank" rel="noopener">
+                    <span class="product-number">02</span>
 
-GET RATE ON WHATSAPP ↗
+                </div>
 
-</a>
+                <div class="product-content">
 
-</div>
+                    <span class="product-category">
+                        WINDOW SYSTEM
+                    </span>
 
-</div>
+                    <h3>Steel Windows</h3>
 
-</div>
+                    <p>
+                        Steel window systems for modern
+                        architectural applications and
+                        everyday functionality.
+                    </p>
 
+                    <div class="product-footer">
 
-<!-- PRODUCT 2 -->
+                        <a
+                            class="product-whatsapp"
+                            href="https://wa.me/919416716161?text=Hello%2C%20I%20want%20to%20enquire%20about%20Steel%20Windows."
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            ENQUIRE NOW →
+                        </a>
 
-<div class="product-card">
+                    </div>
 
-<div class="product-image">
+                </div>
 
-<img
-id="img-prod2"
-src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=85"
-alt="Korean wood finish steel windows">
+            </article>
 
-<span class="product-number">PRODUCT 02</span>
 
-</div>
+            <!-- PRODUCT 3 -->
 
-<div class="product-content">
+            <article class="product-card">
 
-<div class="product-category">PREMIUM WINDOW COLLECTION</div>
+                <div class="product-image">
 
-<h3>Korean Wood-Finish SS Windows</h3>
+                    <img
+                        src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=85"
+                        alt="Wood finish window design"
+                        loading="lazy"
+                    >
 
-<p>
+                    <span class="product-number">03</span>
 
-Elegant woodgrain appearance combined with engineered steel construction and refined finishing options.
+                </div>
 
-</p>
+                <div class="product-content">
 
-<div class="product-footer">
+                    <span class="product-category">
+                        PREMIUM FINISH
+                    </span>
 
-<a class="product-whatsapp"
-href="https://wa.me/919416716161?text=I%20want%20rates%20for%20Korean%20Wood%20Finish%20Windows"
-target="_blank" rel="noopener">
+                    <h3>Wood Finish Windows</h3>
 
-GET RATE ON WHATSAPP ↗
+                    <p>
+                        Decorative wood-finish window designs
+                        combining a premium appearance with
+                        practical functionality.
+                    </p>
 
-</a>
+                    <div class="product-footer">
 
-</div>
+                        <a
+                            class="product-whatsapp"
+                            href="https://wa.me/919416716161?text=Hello%2C%20I%20want%20to%20enquire%20about%20Wood%20Finish%20Windows."
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            ENQUIRE NOW →
+                        </a>
 
-</div>
+                    </div>
 
-</div>
+                </div>
 
+            </article>
 
-<!-- PRODUCT 3 -->
+        </div>
 
-<div class="product-card">
-
-<div class="product-image">
-
-<img
-id="img-prod3"
-src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85"
-alt="Steel corner bay windows and ventilators">
-
-<span class="product-number">PRODUCT 03</span>
-
-</div>
-
-<div class="product-content">
-
-<div class="product-category">ARCHITECTURAL COLLECTION</div>
-
-<h3>Corner Bay & Ventilators</h3>
-
-<p>
-
-Space-efficient corner window systems and ventilator designs for modern architecture.
-
-</p>
-
-<div class="product-footer">
-
-<a class="product-whatsapp"
-href="https://wa.me/919416716161?text=I%20want%20rates%20for%20Corner%20Bay%20and%20Ventilators"
-target="_blank" rel="noopener">
-
-GET RATE ON WHATSAPP ↗
-
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-
-<!-- PRODUCT 4 -->
-
-<div class="product-card">
-
-<div class="product-image">
-
-<img
-id="img-prod4"
-src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85"
-alt="Double panel steel louver windows">
-
-<span class="product-number">PRODUCT 04</span>
-
-</div>
-
-<div class="product-content">
-
-<div class="product-category">LOUVER COLLECTION</div>
-
-<h3>Double-Panel Louver Windows</h3>
-
-<p>
-
-Contemporary horizontal louver arrangements with durable steel framing and modern finishing.
-
-</p>
-
-<div class="product-footer">
-
-<a class="product-whatsapp"
-href="https://wa.me/919416716161?text=I%20want%20rates%20for%20Double%20Panel%20Louver%20Windows"
-target="_blank" rel="noopener">
-
-GET RATE ON WHATSAPP ↗
-
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-
-<!-- PRODUCT 5 -->
-
-<div class="product-card">
-
-<div class="product-image">
-
-<img
-id="img-prod5"
-src="https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=900&q=85"
-alt="Bulk GI and black steel stock">
-
-<span class="product-number">PRODUCT 05</span>
-
-</div>
-
-<div class="product-content">
-
-<div class="product-category">BULK MATERIAL COLLECTION</div>
-
-<h3>Bulk Black & GI Stock</h3>
-
-<p>
-
-Steel material options for dealers, contractors, builders and larger construction requirements.
-
-</p>
-
-<div class="product-footer">
-
-<a class="product-whatsapp"
-href="https://wa.me/919416716161?text=I%20want%20rates%20for%20Bulk%20Black%20and%20GI%20Stock"
-target="_blank" rel="noopener">
-
-GET RATE ON WHATSAPP ↗
-
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-
-<!-- PRODUCT 6 -->
-
-<div class="product-card">
-
-<div class="product-image">
-
-<img
-id="img-prod6"
-src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=85"
-alt="Colored steel shades and CNC gates">
-
-<span class="product-number">PRODUCT 06</span>
-
-</div>
-
-<div class="product-content">
-
-<div class="product-category">CUSTOM DESIGN COLLECTION</div>
-
-<h3>6-Color Shades & CNC Gates</h3>
-
-<p>
-
-Customized color finishes and precision-designed steel gate solutions for distinctive spaces.
-
-</p>
-
-<div class="product-footer">
-
-<a class="product-whatsapp"
-href="https://wa.me/919416716161?text=I%20want%20rates%20for%206%20Color%20Shades%20and%20CNC%20Gates"
-target="_blank" rel="noopener">
-
-GET RATE ON WHATSAPP ↗
-
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-
-</div>
-
-</div>
+    </div>
 
 </section>
-
-
-<!-- ==========================================
-MACHINERY SHOWCASE
+   <!-- ==========================================
+PART 13: OWNER LEADERSHIP SECTION
 ========================================== -->
 
-<section class="machinery-section" id="factory">
-
-<div class="machinery-container">
-
-<div class="machinery-heading">
-
-<div class="section-label">
-
-MANUFACTURING TECHNOLOGY
-
-</div>
-
-<h2>
-
-POWERED BY <span>PRECISION</span>
-
-</h2>
-
-<p>
-
-Modern machinery, controlled manufacturing processes and precision engineering are at the heart of our steel product range.
-
-</p>
-
-</div>
-
-
-<div class="machinery-grid">
-
-
-<!-- MACHINE 1 -->
-
-<div class="machine-card">
-
-<div class="machine-image">
-
-<img
-id="img-cnc"
-src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1100&q=85"
-alt="CNC press brake machinery">
-
-<div class="machine-tag">PRECISION BENDING SYSTEM</div>
-
-</div>
-
-<div class="machine-content">
-
-<h3>Press Brake CNC 11032</h3>
-
-<p>
-
-CNC-controlled bending equipment for accurate metal profile formation, repeatable bends and professional steel fabrication.
-
-</p>
-
-</div>
-
-</div>
-
-
-<!-- MACHINE 2 -->
-
-<div class="machine-card">
-
-<div class="machine-image">
-
-<img
-id="img-roll"
-src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1100&q=85"
-alt="Automated industrial roll forming machinery">
-
-<div class="machine-tag">AUTOMATED PRODUCTION SYSTEM</div>
-
-</div>
-
-<div class="machine-content">
-
-<h3>Automated Roll Forming Line</h3>
-
-<p>
-
-Industrial roll forming technology designed to produce consistent metal profiles and support efficient manufacturing workflows.
-
-</p>
-
-</div>
-
-</div>
-
-
-</div>
-
-
-<!-- ==========================================
-FACTORY VIDEO GALLERY
-========================================== -->
-
-<div class="factory-videos">
-
-<div class="video-heading">
-
-<h3>
-
-INSIDE OUR <span>FACTORY</span>
-
-</h3>
-
-<p>
-
-Explore machinery, manufacturing processes and product finishing through our factory videos.
-
-</p>
-
-</div>
-
-
-<div class="video-grid">
-
-
-<div class="video-card">
-
-<video id="vid-1" controls playsinline preload="metadata">
-
-Your browser does not support HTML5 video.
-
-</video>
-
-<div class="video-info">
-
-<h4>Factory Production Tour</h4>
-
-<p>Manufacturing environment and production overview.</p>
-
-</div>
-
-</div>
-
-
-<div class="video-card">
-
-<video id="vid-2" controls playsinline preload="metadata">
-
-Your browser does not support HTML5 video.
-
-</video>
-
-<div class="video-info">
-
-<h4>CNC Machinery Operations</h4>
-
-<p>Precision metal fabrication and machinery showcase.</p>
-
-</div>
-
-</div>
-
-
-<div class="video-card">
-
-<video id="vid-3" controls playsinline preload="metadata">
-
-Your browser does not support HTML5 video.
-
-</video>
-
-<div class="video-info">
-
-<h4>Finished Product Showcase</h4>
-
-<p>Steel frames, windows and finished product details.</p>
-
-</div>
-
-</div>
-
-
-</div>
-
-
-<div class="instagram-row">
-
-<a
-href="https://www.instagram.com/sirsasteel123/"
-target="_blank"
-rel="noopener noreferrer"
-class="instagram-btn">
-
-◎ FOLLOW US ON INSTAGRAM ↗
-
-</a>
-
-</div>
-
-</div>
-
-</div>
+<section id="owner" class="owner-section">
+
+    <div class="owner-container">
+
+        <div class="owner-heading">
+            <div class="section-label">
+                THE LEADERSHIP
+            </div>
+
+            <h2>
+                MEET OUR <span>OWNER</span>
+            </h2>
+
+            <p>
+                Leadership built on commitment, experience
+                and a vision for quality manufacturing.
+            </p>
+        </div>
+
+        <div class="owner-content">
+
+            <div class="owner-image">
+                <img
+                    src="OWNER-PHOTO-URL"
+                    alt="Owner of Sirsa Steel Industry"
+                    loading="lazy"
+                >
+            </div>
+
+            <div class="owner-details">
+
+                <span class="owner-label">
+                    OWNER & LEADERSHIP
+                </span>
+
+                <h3>
+                    SIRSA STEEL INDUSTRY
+                </h3>
+
+                <p>
+                    At Sirsa Steel Industry, our focus is on
+                    quality products, reliable service and
+                    building long-term relationships with
+                    our customers and business partners.
+                </p>
+
+                <p>
+                    Our vision is to continue developing
+                    dependable steel solutions while
+                    maintaining our commitment to quality
+                    and customer satisfaction.
+                </p>
+
+                <div class="owner-signature">
+                    QUALITY • TRUST • COMMITMENT
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </section>
-
-
-<!-- ==========================================
-OWNER LEADERSHIP
-========================================== -->
-
-<section class="owner-section" id="owner">
-
-<div class="owner-container">
-
-<div class="owner-card">
-
-
-<div class="owner-image">
-
-<img
-id="img-owner"
-src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=1000&q=85"
-alt="Sirsa Steel Industry founder and owner">
-
-</div>
-
-
-<div class="owner-content">
-
-<div class="owner-label">
-
-LEADERSHIP • VISION • QUALITY
-
-</div>
-
-<h2>
-
-BUILDING<br>
-
-A STRONGER<br>
-
-<span>FUTURE.</span>
-
-</h2>
-
-<div class="owner-divider"></div>
-
-<p>
-
-At Sirsa Steel Industry, our focus is on quality-driven manufacturing, precision engineering and building lasting relationships with customers, dealers and contractors.
-
-</p>
-
-<div class="owner-position">
-
-<strong>FOUNDER & OWNER</strong>
-
-<span>SIRSA STEEL INDUSTRY • CHEEKA, HARYANA</span>
-
-</div>
-
-<a
-href="https://wa.me/919416716161?text=Hello%20Sirsa%20Steel%20Industry"
-target="_blank"
-rel="noopener"
-class="btn-primary"
-style="margin-top:30px;width:max-content;">
-
-CONTACT OUR TEAM ↗
-
-</a>
-
-</div>
-
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- ================= PART 5 START ================= -->
 
 <style>
-/* ENQUIRY FORM */
-.enquiry-section{
-  padding:90px 6%;
-  background:#080d16;
-}
-.enquiry-container{
-  max-width:1100px;
-  margin:auto;
-  display:grid;
-  grid-template-columns:1fr 1.2fr;
-  gap:35px;
-  align-items:stretch;
-}
-.enquiry-info{
-  padding:35px;
-  border-radius:22px;
-  background:linear-gradient(145deg,#10213a,#090f1c);
-  border:1px solid rgba(66,153,225,.2);
-}
-.enquiry-info h2{
-  font-size:34px;
-  margin-bottom:18px;
-}
-.enquiry-info p{
-  color:#aab8cc;
-  line-height:1.8;
-}
-.enquiry-info .contact-line{
-  margin-top:24px;
-  color:#dce8f8;
-  line-height:2;
-}
-.enquiry-form{
-  padding:35px;
-  border-radius:22px;
-  background:#101a2a;
-  border:1px solid rgba(255,255,255,.09);
-}
-.enquiry-form h3{
-  font-size:25px;
-  margin-bottom:25px;
-}
-.form-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:17px;
-}
-.form-group{
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-}
-.form-group.full{
-  grid-column:1/-1;
-}
-.form-group label{
-  color:#cbd5e1;
-  font-size:13px;
-  font-weight:600;
-}
-.form-group input,
-.form-group select{
-  width:100%;
-  padding:14px;
-  border-radius:10px;
-  border:1px solid #26374d;
-  background:#09111e;
-  color:white;
-  outline:none;
-  font-size:14px;
-}
-.form-group input:focus,
-.form-group select:focus{
-  border-color:#2799ff;
-}
-.form-submit{
-  width:100%;
-  margin-top:22px;
-  padding:16px;
-  border:0;
-  border-radius:12px;
-  background:linear-gradient(90deg,#087cf0,#16b8e8);
-  color:white;
-  font-weight:800;
-  font-size:15px;
-  cursor:pointer;
+
+.owner-section {
+    background:#111827;
+    color:#FFFFFF;
+    padding:100px 6%;
 }
 
-/* LOCATION */
-.location-section{
-  padding:80px 6%;
-  background:#050a12;
-}
-.location-heading{
-  text-align:center;
-  margin-bottom:30px;
-}
-.location-heading h2{
-  font-size:34px;
-  margin-bottom:10px;
-}
-.location-heading p{
-  color:#9eafc5;
-}
-.map-frame{
-  max-width:1150px;
-  margin:auto;
-  height:380px;
-  border-radius:20px;
-  overflow:hidden;
-  border:1px solid rgba(255,255,255,.12);
-}
-.map-frame iframe{
-  width:100%;
-  height:100%;
-  border:0;
+.owner-container {
+    max-width:1250px;
+    margin:auto;
 }
 
-/* FOOTER */
-.site-footer{
-  background:#03070d;
-  padding:65px 6% 25px;
-  border-top:1px solid rgba(255,255,255,.08);
-}
-.footer-grid{
-  max-width:1200px;
-  margin:auto;
-  display:grid;
-  grid-template-columns:1.4fr 1fr 1fr;
-  gap:40px;
-}
-.footer-col h3{
-  margin-bottom:18px;
-  color:white;
-}
-.footer-col p,
-.footer-col a{
-  color:#9eacc0;
-  font-size:14px;
-  line-height:1.9;
-  text-decoration:none;
-}
-.footer-col a{
-  display:block;
-}
-.footer-col a:hover{
-  color:#35aaff;
-}
-.footer-bottom{
-  max-width:1200px;
-  margin:40px auto 0;
-  padding-top:22px;
-  border-top:1px solid rgba(255,255,255,.1);
-  text-align:center;
-  color:#718096;
-  font-size:13px;
+.owner-heading {
+    text-align:center;
+    margin-bottom:55px;
 }
 
-/* PHOTO MANAGER */
-.photo-manager-button{
-  position:fixed;
-  bottom:20px;
-  left:18px;
-  z-index:9998;
-  border:1px solid rgba(255,255,255,.2);
-  background:linear-gradient(120deg,#087cf0,#13a8d6);
-  color:white;
-  border-radius:30px;
-  padding:13px 18px;
-  font-weight:700;
-  font-size:13px;
-  cursor:pointer;
-  box-shadow:0 8px 25px rgba(0,120,255,.3);
+.owner-heading h2 {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:clamp(40px,6vw,65px);
+    font-weight:900;
 }
-.photo-modal{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:9999;
-  background:rgba(0,0,0,.82);
-  padding:20px;
-  overflow-y:auto;
+
+.owner-heading h2 span {
+    color:#DC2626;
 }
-.photo-modal.active{
-  display:block;
+
+.owner-heading p {
+    color:#94A3B8;
+    font-size:13px;
+    margin-top:15px;
+    line-height:1.8;
 }
-.photo-modal-content{
-  max-width:650px;
-  margin:35px auto;
-  padding:28px;
-  border-radius:20px;
-  background:#101a2a;
-  border:1px solid #2b405c;
+
+.owner-content {
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    align-items:center;
+    gap:55px;
+    background:#1F2937;
+    border:1px solid rgba(255,255,255,.1);
+    padding:35px;
 }
-.photo-modal-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  margin-bottom:20px;
+
+.owner-image {
+    height:430px;
+    overflow:hidden;
+    background:#0B1220;
 }
-.photo-modal-header h2{
-  font-size:22px;
+
+.owner-image img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
 }
-.photo-close{
-  border:0;
-  background:#26374d;
-  color:white;
-  width:36px;
-  height:36px;
-  border-radius:50%;
-  cursor:pointer;
-  font-size:20px;
+
+.owner-details {
+    padding:20px;
 }
-.upload-note{
-  color:#9eacc0;
-  font-size:13px;
-  line-height:1.7;
-  margin-bottom:20px;
+
+.owner-label {
+    color:#DC2626;
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:3px;
 }
-.upload-item{
-  padding:14px;
-  margin:10px 0;
-  border:1px solid #26374d;
-  border-radius:12px;
-  background:#0a1321;
+
+.owner-details h3 {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:clamp(32px,5vw,52px);
+    font-weight:900;
+    line-height:1.05;
+    margin:18px 0;
 }
-.upload-item label{
-  display:block;
-  color:#dce8f8;
-  font-size:14px;
-  font-weight:700;
-  margin-bottom:10px;
+
+.owner-details p {
+    color:#CBD5E1;
+    font-size:13px;
+    line-height:2;
+    margin-bottom:15px;
 }
-.upload-item input{
-  width:100%;
-  color:#aebdd0;
-  font-size:12px;
+
+.owner-signature {
+    display:inline-block;
+    margin-top:15px;
+    padding:13px 18px;
+    border-left:3px solid #DC2626;
+    background:#111827;
+    color:#FFFFFF;
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:2px;
 }
-.upload-item input::file-selector-button{
-  background:#167fe5;
-  color:white;
-  border:0;
-  padding:9px 12px;
-  border-radius:7px;
-  margin-right:10px;
-  cursor:pointer;
+
+@media(max-width:700px) {
+
+    .owner-section {
+        padding:65px 5%;
+    }
+
+    .owner-content {
+        grid-template-columns:1fr;
+        gap:20px;
+        padding:18px;
+    }
+
+    .owner-image {
+        height:350px;
+    }
+
+    .owner-details {
+        padding:12px 5px;
+    }
+
 }
-.upload-status{
-  color:#50d69a;
-  font-size:12px;
-  margin-top:7px;
+
+</style> 
+   <!-- ==========================================
+PART 14: CONTACT & ENQUIRY SECTION
+========================================== -->
+
+<section class="contact-section" id="contact">
+
+    <div class="contact-container">
+
+        <div class="contact-heading">
+            <div class="section-label">GET IN TOUCH</div>
+
+            <h2>
+                LET'S BUILD <span>TOGETHER</span>
+            </h2>
+
+            <p>
+                Have a product enquiry or business proposal?
+                Contact Sirsa Steel Industry.
+            </p>
+        </div>
+
+        <div class="contact-grid">
+
+            <!-- CONTACT INFORMATION -->
+
+            <div class="contact-info">
+
+                <h3>CONTACT INFORMATION</h3>
+
+                <div class="contact-item">
+                    <span>📍</span>
+                    <div>
+                        <strong>OUR LOCATION</strong>
+                        <p>
+                            12, Kaithal Road, Near Swaraj Tractor
+                            Agency, Cheeka, District Kaithal,
+                            Haryana – 136034, India.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <span>☎</span>
+                    <div>
+                        <strong>CALL US</strong>
+                        <p>+91 94167 16161</p>
+                        <p>+91 80532 40001</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <span>◎</span>
+                    <div>
+                        <strong>INSTAGRAM</strong>
+                        <p>
+                            <a href="https://www.instagram.com/sirsasteel123/"
+                               target="_blank"
+                               rel="noopener">
+                                @sirsasteel123
+                            </a>
+                        </p>
+                    </div>
+                </div>
+
+                <a class="contact-call-button"
+                   href="tel:+919416716161">
+                    CALL NOW →
+                </a>
+
+            </div>
+
+
+            <!-- ENQUIRY FORM -->
+
+            <div class="contact-form-box">
+
+                <h3>SEND AN ENQUIRY</h3>
+
+                <form id="sirsaEnquiryForm">
+
+                    <div class="form-group">
+                        <label for="enquiryName">YOUR NAME</label>
+                        <input
+                            type="text"
+                            id="enquiryName"
+                            name="name"
+                            placeholder="Enter your name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="enquiryPhone">PHONE NUMBER</label>
+                        <input
+                            type="tel"
+                            id="enquiryPhone"
+                            name="phone"
+                            placeholder="Enter your phone number"
+                            pattern="[0-9+ -]{8,16}"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="enquiryProduct">PRODUCT INTEREST</label>
+
+                        <select
+                            id="enquiryProduct"
+                            name="product"
+                            required
+                        >
+                            <option value="">Select a product</option>
+                            <option>GI Door Frames</option>
+                            <option>Steel Windows</option>
+                            <option>Wood Finish Windows</option>
+                            <option>Other Enquiry</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="enquiryMessage">MESSAGE</label>
+
+                        <textarea
+                            id="enquiryMessage"
+                            name="message"
+                            rows="4"
+                            placeholder="Write your enquiry..."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="enquiry-submit">
+                        SEND ENQUIRY →
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<style>
+
+.contact-section {
+    background:#F8FAFC;
+    color:#090D16;
+    padding:100px 6%;
 }
-.video-upload-heading{
-  margin:25px 0 10px;
-  font-size:17px;
+
+.contact-container {
+    max-width:1250px;
+    margin:auto;
 }
-@media(max-width:800px){
-  .enquiry-container{
-    grid-template-columns:1fr;
-  }
-  .footer-grid{
-    grid-template-columns:1fr 1fr;
-  }
+
+.contact-heading {
+    text-align:center;
+    margin-bottom:55px;
 }
-@media(max-width:520px){
-  .form-grid{
-    grid-template-columns:1fr;
-  }
-  .form-group.full{
-    grid-column:auto;
-  }
-  .enquiry-section,
-  .location-section{
-    padding:60px 5%;
-  }
-  .enquiry-form,
-  .enquiry-info{
-    padding:23px;
-  }
-  .footer-grid{
-    grid-template-columns:1fr;
-    gap:25px;
-  }
-  .map-frame{
-    height:300px;
-  }
-  .photo-manager-button{
-    bottom:12px;
-    left:12px;
+
+.contact-heading h2 {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:clamp(40px,6vw,65px);
+    font-weight:900;
+}
+
+.contact-heading h2 span {
+    color:#DC2626;
+}
+
+.contact-heading p {
+    color:#64748B;
+    font-size:13px;
+    margin-top:15px;
+}
+
+.contact-grid {
+    display:grid;
+    grid-template-columns:1fr 1.2fr;
+    gap:30px;
+}
+
+.contact-info {
+    background:#090D16;
+    color:#FFFFFF;
+    padding:35px;
+}
+
+.contact-info h3,
+.contact-form-box h3 {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:30px;
+    font-weight:900;
+    margin-bottom:30px;
+}
+
+.contact-item {
+    display:flex;
+    gap:17px;
+    margin-bottom:28px;
+}
+
+.contact-item > span {
+    color:#DC2626;
+    font-size:25px;
+}
+
+.contact-item strong {
+    font-size:10px;
+    letter-spacing:2px;
+}
+
+.contact-item p {
+    color:#CBD5E1;
     font-size:12px;
-    padding:11px 14px;
-  }
+    line-height:1.8;
+    margin-top:6px;
 }
+
+.contact-item a {
+    color:#FCA5A5;
+    text-decoration:none;
+}
+
+.contact-call-button {
+    display:inline-block;
+    background:#DC2626;
+    color:#FFFFFF;
+    padding:15px 25px;
+    font-size:11px;
+    font-weight:900;
+    text-decoration:none;
+    margin-top:10px;
+}
+
+.contact-form-box {
+    background:#FFFFFF;
+    border:1px solid #E2E8F0;
+    padding:35px;
+}
+
+.form-group {
+    margin-bottom:20px;
+}
+
+.form-group label {
+    display:block;
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:1px;
+    margin-bottom:9px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width:100%;
+    padding:14px;
+    border:1px solid #CBD5E1;
+    background:#F8FAFC;
+    color:#090D16;
+    font-family:inherit;
+    font-size:13px;
+    outline:none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color:#DC2626;
+}
+
+.form-group textarea {
+    resize:vertical;
+}
+
+.enquiry-submit {
+    width:100%;
+    padding:16px;
+    border:0;
+    background:#DC2626;
+    color:#FFFFFF;
+    font-size:11px;
+    font-weight:900;
+    letter-spacing:1px;
+    cursor:pointer;
+}
+
+.enquiry-submit:hover {
+    background:#991B1B;
+}
+
+@media(max-width:750px) {
+
+    .contact-section {
+        padding:65px 5%;
+    }
+
+    .contact-grid {
+        grid-template-columns:1fr;
+    }
+
+    .contact-info,
+    .contact-form-box {
+        padding:25px;
+    }
+
+}
+
 </style>
 
-<!-- ENQUIRY SECTION -->
-<section class="enquiry-section" id="contact">
-  <div class="enquiry-container">
 
-    <div class="enquiry-info">
-      <h2>Let's Build Something Strong.</h2>
-      <p>
-        Looking for premium quality steel roofing sheets,
-        PPGI and GI products? Connect with Sirsa Steel Industry
-        for product details and a quotation.
-      </p>
+<script>
 
-      <div class="contact-line">
-        <strong>📍 Address</strong><br>
-        12, Kaithal Road, Near Swaraj Tractor Agency,<br>
-        Cheeka, Dist. Kaithal, Haryana – 136034
+(function() {
 
-        <br><br>
-        <strong>📞 Contact</strong><br>
-        +91 94167 16161<br>
-        +91 80532 40001
-      </div>
-    </div>
+    const form = document.getElementById("sirsaEnquiryForm");
 
-    <form class="enquiry-form" id="steelEnquiryForm">
-      <h3>Request a Quotation</h3>
+    if (!form) return;
 
-      <div class="form-grid">
+    form.addEventListener("submit", function(event) {
 
-        <div class="form-group">
-          <label for="orderType">Order Type *</label>
-          <select id="orderType" required>
-            <option value="">Select order type</option>
-            <option>Retail</option>
-            <option>Wholesale Dealer Stock</option>
-            <option>Builder Bulk Order</option>
-          </select>
-        </div>
+        event.preventDefault();
 
-        <div class="form-group">
-          <label for="productName">Product *</label>
-          <select id="productName" required>
-            <option value="">Select product</option>
-            <option>PPGI Roofing Sheets</option>
-            <option>GI Roofing Sheets</option>
-            <option>Colour Coated Sheets</option>
-            <option>Roofing Accessories</option>
-            <option>Steel Structures</option>
-            <option>Other</option>
-          </select>
-        </div>
+        const name = document.getElementById("enquiryName").value.trim();
+        const phone = document.getElementById("enquiryPhone").value.trim();
+        const product = document.getElementById("enquiryProduct").value;
+        const message = document.getElementById("enquiryMessage").value.trim();
 
-        <div class="form-group">
-          <label for="coatingFinish">Korean Coating Finish</label>
-          <select id="coatingFinish">
-            <option value="">Select finish</option>
-            <option>Glossy Finish</option>
-            <option>Matte Finish</option>
-            <option>Textured Finish</option>
-            <option>Other / Discuss</option>
-          </select>
-        </div>
+        if (!name || !phone || !product || !message) {
+            alert("Please fill in all enquiry details.");
+            return;
+        }
 
-        <div class="form-group">
-          <label for="sheetGauge">Sheet Gauge *</label>
-          <select id="sheetGauge" required>
-            <option value="">Select thickness</option>
-            <option>1.0mm</option>
-            <option>1.2mm</option>
-            <option>1.5mm</option>
-          </select>
-        </div>
+        const whatsappMessage =
+            "Hello Sirsa Steel Industry,%0A%0A" +
+            "Name: " + encodeURIComponent(name) + "%0A" +
+            "Phone: " + encodeURIComponent(phone) + "%0A" +
+            "Product: " + encodeURIComponent(product) + "%0A" +
+            "Message: " + encodeURIComponent(message);
 
-        <div class="form-group full">
-          <label for="customerName">Customer / Firm Name *</label>
-          <input
-            type="text"
-            id="customerName"
-            placeholder="Enter your name or firm name"
-            required
-          >
-        </div>
+        const whatsappURL =
+            "https://wa.me/919416716161?text=" + whatsappMessage;
 
-        <div class="form-group full">
-          <label for="quantity">Quantity / Required Feet *</label>
-          <input
-            type="text"
-            id="quantity"
-            placeholder="Example: 500 feet"
-            required
-          >
-        </div>
+        window.open(whatsappURL, "_blank");
 
-      </div>
+    });
 
-      <button type="submit" class="form-submit">
-        Send Enquiry on WhatsApp →
-      </button>
-    </form>
+})();
 
-  </div>
-</section>
+</script> 
+  <!-- ==========================================
+PART 15: LOCATION MAP & FOOTER
+========================================== -->
 
-<!-- LOCATION SECTION -->
 <section class="location-section" id="location">
-  <div class="location-heading">
-    <h2>Visit Our Industry</h2>
-    <p>Find Sirsa Steel Industry, Cheeka, Haryana.</p>
-  </div>
 
-  <div class="map-frame">
-    <iframe
-      src="https://maps.google.com/maps?q=Cheeka%20Haryana%20136034&t=&z=14&ie=UTF8&iwloc=&output=embed"
-      loading="lazy"
-      referrerpolicy="no-referrer-when-downgrade"
-      title="Sirsa Steel Industry location map">
-    </iframe>
-  </div>
+    <div class="location-container">
+
+        <div class="location-heading">
+            <div class="section-label">FIND OUR LOCATION</div>
+
+            <h2>
+                VISIT <span>OUR INDUSTRY</span>
+            </h2>
+
+            <p>
+                We welcome customers, dealers and business
+                partners to connect with us.
+            </p>
+        </div>
+
+        <div class="location-map">
+            <iframe
+                src="https://maps.google.com/maps?q=Sirsa%20Steel%20Industry%20Cheeka%20Haryana&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                title="Sirsa Steel Industry Location Map"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <div class="location-address">
+            <strong>SIRSA STEEL INDUSTRY</strong>
+
+            <p>
+                12, Kaithal Road, Near Swaraj Tractor Agency,
+                Cheeka, District Kaithal, Haryana – 136034.
+            </p>
+
+            <a
+                href="https://www.google.com/maps/search/?api=1&query=Sirsa+Steel+Industry+Cheeka+Haryana"
+                target="_blank"
+                rel="noopener">
+                GET DIRECTIONS →
+            </a>
+        </div>
+
+    </div>
+
 </section>
 
-<!-- FOOTER -->
-<footer class="site-footer">
-  <div class="footer-grid">
 
-    <div class="footer-col">
-      <h3>SIRSA STEEL INDUSTRY</h3>
-      <p>
-        Your trusted destination for quality steel roofing
-        solutions in Cheeka, Haryana. We focus on quality,
-        reliability and customer satisfaction.
-      </p>
+<!-- ==========================================
+FOOTER
+========================================== -->
+
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <div class="footer-brand">
+
+            <h2>SIRSA <span>STEEL</span></h2>
+
+            <p>
+                Quality steel solutions with a commitment
+                to reliability, durability and customer trust.
+            </p>
+
+            <a
+                href="https://www.instagram.com/sirsasteel123/"
+                target="_blank"
+                rel="noopener">
+                INSTAGRAM ↗
+            </a>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h3>QUICK LINKS</h3>
+
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#products">Our Products</a>
+            <a href="#machinery">Machinery</a>
+            <a href="#owner">Our Owner</a>
+            <a href="#contact">Contact</a>
+
+        </div>
+
+
+        <div class="footer-contact">
+
+            <h3>CONTACT US</h3>
+
+            <p>+91 94167 16161</p>
+            <p>+91 80532 40001</p>
+            <p>Cheeka, Haryana, India</p>
+
+            <a href="tel:+919416716161">
+                CALL OUR INDUSTRY →
+            </a>
+
+        </div>
+
     </div>
 
-    <div class="footer-col">
-      <h3>Quick Links</h3>
-      <a href="#home">Home</a>
-      <a href="#about">About Us</a>
-      <a href="#products">Our Products</a>
-      <a href="#machinery">Machinery</a>
-      <a href="#contact">Contact Us</a>
+
+    <div class="footer-bottom">
+
+        <p>
+            © <span id="footerYear"></span>
+            SIRSA STEEL INDUSTRY. ALL RIGHTS RESERVED.
+        </p>
+
+        <p>
+            BUILT WITH QUALITY & TRUST.
+        </p>
+
     </div>
 
-    <div class="footer-col">
-      <h3>Contact Information</h3>
-      <p>
-        12, Kaithal Road, Near Swaraj Tractor Agency,
-        Cheeka, Dist. Kaithal, Haryana – 136034
-      </p>
-      <a href="tel:+919416716161">+91 94167 16161</a>
-      <a href="tel:+918053240001">+91 80532 40001</a>
-      <a href="https://www.instagram.com/sirsasteel123/"
-         target="_blank" rel="noopener">
-        Instagram
-      </a>
-    </div>
-
-  </div>
-
-  <div class="footer-bottom">
-    <p>
-      SIRSA STEEL INDUSTRY — Best Steel Industry in Cheeka.
-    </p>
-    <p>© <span id="footerYear"></span> Sirsa Steel Industry. All Rights Reserved.</p>
-  </div>
 </footer>
 
-<!-- PHOTO / VIDEO UPLOAD BUTTON -->
-<button
-  class="photo-manager-button"
-  id="openPhotoManager"
-  type="button">
-  📷 Load Real Photos/Videos
-</button>
 
-<!-- PHOTO / VIDEO UPLOAD MODAL -->
-<div class="photo-modal" id="photoModal">
-  <div class="photo-modal-content">
+<style>
 
-    <div class="photo-modal-header">
-      <h2>Website Media Manager</h2>
-      <button
-        class="photo-close"
-        id="closePhotoManager"
-        type="button">×</button>
-    </div>
+.location-section {
+    background:#F8FAFC;
+    color:#090D16;
+    padding:90px 6%;
+}
 
-    <p class="upload-note">
-      Select your real industry photos to preview them on the website.
-      For permanent website images, upload the selected photos to your
-      hosting and update the image paths in the website code.
-    </p>
+.location-container {
+    max-width:1250px;
+    margin:auto;
+}
 
-    <!-- IMAGE UPLOADS -->
-    <div class="upload-item">
-      <label for="file-img-showroom">Showroom / Welcome Image</label>
-      <input type="file" id="file-img-showroom" accept="image/*">
-      <div class="upload-status" id="status-img-showroom"></div>
-    </div>
+.location-heading {
+    text-align:center;
+    margin-bottom:40px;
+}
 
-    <div class="upload-item">
-      <label for="file-img-hero-shades">Hero Image — Steel Shades</label>
-      <input type="file" id="file-img-hero-shades" accept="image/*">
-      <div class="upload-status" id="status-img-hero-shades"></div>
-    </div>
+.location-heading h2 {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:clamp(38px,6vw,65px);
+    font-weight:900;
+}
 
-    <div class="upload-item">
-      <label for="file-img-coils">Hero Image — Steel Coils</label>
-      <input type="file" id="file-img-coils" accept="image/*">
-      <div class="upload-status" id="status-img-coils"></div>
-    </div>
+.location-heading h2 span {
+    color:#DC2626;
+}
 
-    <div class="upload-item">
-      <label for="file-img-hero-yard">Hero Image — Factory Yard</label>
-      <input type="file" id="file-img-hero-yard" accept="image/*">
-      <div class="upload-status" id="status-img-hero-yard"></div>
-    </div>
+.location-heading p {
+    color:#64748B;
+    font-size:13px;
+    margin-top:12px;
+}
 
-    <div class="upload-item">
-      <label for="file-img-prod1">Product Image 1</label>
-      <input type="file" id="file-img-prod1" accept="image/*">
-      <div class="upload-status" id="status-img-prod1"></div>
-    </div>
+.location-map {
+    height:420px;
+    overflow:hidden;
+    border:1px solid #E2E8F0;
+}
 
-    <div class="upload-item">
-      <label for="file-img-prod2">Product Image 2</label>
-      <input type="file" id="file-img-prod2" accept="image/*">
-      <div class="upload-status" id="status-img-prod2"></div>
-    </div>
+.location-map iframe {
+    width:100%;
+    height:100%;
+    border:0;
+}
 
-    <div class="upload-item">
-      <label for="file-img-prod3">Product Image 3</label>
-      <input type="file" id="file-img-prod3" accept="image/*">
-      <div class="upload-status" id="status-img-prod3"></div>
-    </div>
+.location-address {
+    background:#FFFFFF;
+    padding:25px;
+    border:1px solid #E2E8F0;
+    border-top:0;
+}
 
-    <div class="upload-item">
-      <label for="file-img-prod4">Product Image 4</label>
-      <input type="file" id="file-img-prod4" accept="image/*">
-      <div class="upload-status" id="status-img-prod4"></div>
-    </div>
+.location-address strong {
+    font-size:15px;
+    font-weight:900;
+}
 
-    <div class="upload-item">
-      <label for="file-img-prod5">Product Image 5</label>
-      <input type="file" id="file-img-prod5" accept="image/*">
-      <div class="upload-status" id="status-img-prod5"></div>
-    </div>
+.location-address p {
+    color:#64748B;
+    font-size:12px;
+    line-height:1.8;
+    margin:10px 0;
+}
 
-    <div class="upload-item">
-      <label for="file-img-prod6">Product Image 6</label>
-      <input type="file" id="file-img-prod6" accept="image/*">
-      <div class="upload-status" id="status-img-prod6"></div>
-    </div>
+.location-address a {
+    display:inline-block;
+    color:#DC2626;
+    font-size:11px;
+    font-weight:900;
+    text-decoration:none;
+    margin-top:8px;
+}
 
-    <div class="upload-item">
-      <label for="file-img-cnc">CNC Machinery Image</label>
-      <input type="file" id="file-img-cnc" accept="image/*">
-      <div class="upload-status" id="status-img-cnc"></div>
-    </div>
 
-    <div class="upload-item">
-      <label for="file-img-roll">Roll Forming Machinery Image</label>
-      <input type="file" id="file-img-roll" accept="image/*">
-      <div class="upload-status" id="status-img-roll"></div>
-    </div>
+/* FOOTER */
 
-    <div class="upload-item">
-      <label for="file-img-owner">Owner Image</label>
-      <input type="file" id="file-img-owner" accept="image/*">
-      <div class="upload-status" id="status-img-owner"></div>
-    </div>
+.main-footer {
+    background:#070B13;
+    color:#FFFFFF;
+    padding:75px 6% 0;
+}
 
-    <!-- VIDEO UPLOAD -->
-    <h3 class="video-upload-heading">Factory Video Uploads</h3>
+.footer-container {
+    max-width:1400px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1.5fr 1fr 1fr;
+    gap:55px;
+    padding-bottom:55px;
+}
 
-    <div class="upload-item">
-      <label for="factoryVideoFiles">
-        Select up to 3 videos (in order)
-      </label>
-      <input
-        type="file"
-        id="factoryVideoFiles"
-        accept="video/*"
-        multiple
-      >
-      <div class="upload-status" id="videoUploadStatus"></div>
-    </div>
+.footer-brand h2 {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:36px;
+    font-weight:900;
+}
 
-  </div>
-</div>
+.footer-brand h2 span {
+    color:#DC2626;
+}
 
-<!-- FINAL WEBSITE JAVASCRIPT -->
+.footer-brand p {
+    color:#94A3B8;
+    font-size:12px;
+    line-height:1.9;
+    max-width:350px;
+    margin:18px 0;
+}
+
+.footer-brand > a {
+    color:#FCA5A5;
+    font-size:11px;
+    font-weight:900;
+    text-decoration:none;
+}
+
+.footer-links h3,
+.footer-contact h3 {
+    font-size:12px;
+    letter-spacing:2px;
+    margin-bottom:22px;
+}
+
+.footer-links a {
+    display:block;
+    color:#94A3B8;
+    text-decoration:none;
+    font-size:12px;
+    margin-bottom:14px;
+    transition:.3s;
+}
+
+.footer-links a:hover {
+    color:#DC2626;
+    padding-left:5px;
+}
+
+.footer-contact p {
+    color:#94A3B8;
+    font-size:12px;
+    margin-bottom:15px;
+}
+
+.footer-contact a {
+    display:inline-block;
+    margin-top:12px;
+    padding:13px 17px;
+    background:#DC2626;
+    color:#FFFFFF;
+    text-decoration:none;
+    font-size:10px;
+    font-weight:900;
+}
+
+.footer-bottom {
+    max-width:1400px;
+    margin:auto;
+    padding:23px 0;
+    border-top:1px solid rgba(255,255,255,.1);
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.footer-bottom p {
+    color:#64748B;
+    font-size:9px;
+    letter-spacing:1px;
+}
+
+@media(max-width:750px) {
+
+    .location-section {
+        padding:65px 5%;
+    }
+
+    .location-map {
+        height:300px;
+    }
+
+    .main-footer {
+        padding:55px 5% 0;
+    }
+
+    .footer-container {
+        grid-template-columns:1fr;
+        gap:35px;
+    }
+
+    .footer-bottom {
+        flex-direction:column;
+    }
+
+}
+
+</style>
+
+
 <script>
-document.addEventListener("DOMContentLoaded", function(){
+(function() {
 
-  /* FOOTER YEAR */
-  const footerYear = document.getElementById("footerYear");
-  if(footerYear){
-    footerYear.textContent = new Date().getFullYear();
-  }
+    const yearElement = document.getElementById("footerYear");
 
-  /* WHATSAPP ENQUIRY FORM */
-  const enquiryForm = document.getElementById("steelEnquiryForm");
-
-  if(enquiryForm){
-    enquiryForm.addEventListener("submit", function(event){
-      event.preventDefault();
-
-      const orderType = document.getElementById("orderType").value;
-      const product = document.getElementById("productName").value;
-      const coating = document.getElementById("coatingFinish").value || "Not specified";
-      const gauge = document.getElementById("sheetGauge").value;
-      const customer = document.getElementById("customerName").value.trim();
-      const quantity = document.getElementById("quantity").value.trim();
-
-      if(!orderType || !product || !gauge || !customer || !quantity){
-        alert("Please complete all required fields.");
-        return;
-      }
-
-      const message =
-        "Hello Sirsa Steel Industry,%0A%0A" +
-        "*New Product Enquiry*%0A" +
-        "Order Type: " + orderType + "%0A" +
-        "Product: " + product + "%0A" +
-        "Coating Finish: " + coating + "%0A" +
-        "Sheet Gauge: " + gauge + "%0A" +
-        "Customer/Firm Name: " + customer + "%0A" +
-        "Quantity/Feet: " + quantity + "%0A%0A" +
-        "Please share product details and quotation.";
-
-      const whatsappURL =
-        "https://wa.me/919416716161?text=" +
-        encodeURIComponent(
-          "Hello Sirsa Steel Industry,\n\n" +
-          "New Product Enquiry\n" +
-          "Order Type: " + orderType + "\n" +
-          "Product: " + product + "\n" +
-          "Coating Finish: " + coating + "\n" +
-          "Sheet Gauge: " + gauge + "\n" +
-          "Customer/Firm Name: " + customer + "\n" +
-          "Quantity/Feet: " + quantity + "\n\n" +
-          "Please share product details and quotation."
-        );
-
-      window.open(whatsappURL, "_blank");
-    });
-  }
-
-  /* HERO SLIDER */
-  const heroSlides = document.querySelectorAll(".hero-slide");
-  const heroDots = document.querySelectorAll(".hero-dot");
-  const heroProgress = document.getElementById("heroProgress");
-
-  let currentHeroSlide = 0;
-  let heroTimer = null;
-  const heroInterval = 4500;
-
-  function showHeroSlide(index){
-    if(!heroSlides.length) return;
-
-    currentHeroSlide = (index + heroSlides.length) % heroSlides.length;
-
-    heroSlides.forEach(function(slide, i){
-      slide.classList.toggle("active", i === currentHeroSlide);
-    });
-
-    heroDots.forEach(function(dot, i){
-      dot.classList.toggle("active", i === currentHeroSlide);
-    });
-
-    if(heroProgress){
-      heroProgress.style.transition = "none";
-      heroProgress.style.width = "0%";
-
-      requestAnimationFrame(function(){
-        requestAnimationFrame(function(){
-          heroProgress.style.transition =
-            "width " + heroInterval + "ms linear";
-          heroProgress.style.width = "100%";
-        });
-      });
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
     }
-  }
 
-  function startHeroTimer(){
-    clearInterval(heroTimer);
-    showHeroSlide(currentHeroSlide);
+})();
+</script>  
+   <!-- ==========================================
+PART 16: FINAL RESPONSIVE & INTERACTION FIXES
+========================================== -->
 
-    heroTimer = setInterval(function(){
-      showHeroSlide(currentHeroSlide + 1);
-    }, heroInterval);
-  }
+<style>
 
-  heroDots.forEach(function(dot, index){
-    dot.addEventListener("click", function(){
-      currentHeroSlide = index;
-      startHeroTimer();
-    });
-  });
+/* GLOBAL FIXES */
 
-  if(heroSlides.length){
-    startHeroTimer();
-  }
+html {
+    scroll-behavior:smooth;
+    scroll-padding-top:90px;
+}
 
-  document.addEventListener("visibilitychange", function(){
-    if(document.hidden){
-      clearInterval(heroTimer);
-    }else if(heroSlides.length){
-      startHeroTimer();
+img,
+video,
+iframe {
+    max-width:100%;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+    -webkit-tap-highlight-color:transparent;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline:2px solid #DC2626;
+    outline-offset:3px;
+}
+
+
+/* SECTION LABEL */
+
+.section-label {
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    color:#DC2626;
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:3px;
+    text-transform:uppercase;
+}
+
+.section-label::before {
+    content:"";
+    width:22px;
+    height:2px;
+    background:#DC2626;
+}
+
+
+/* IMAGE LOADING */
+
+img {
+    display:block;
+}
+
+img[loading="lazy"] {
+    background:#E2E8F0;
+}
+
+
+/* MOBILE LAYOUT */
+
+@media(max-width:480px) {
+
+    .products-heading h2,
+    .machinery-heading h2,
+    .factory-video-heading h2,
+    .owner-heading h2,
+    .contact-heading h2,
+    .location-heading h2 {
+        font-size:38px;
     }
-  });
 
-  /* MOBILE MENU */
-  const menuToggle =
-    document.querySelector("#menuToggle") ||
-    document.querySelector(".menu-toggle") ||
-    document.querySelector(".hamburger");
+    .product-content h3 {
+        font-size:25px;
+    }
 
-  const mobileMenu =
-    document.querySelector("#mobileMenu") ||
-    document.querySelector(".mobile-menu") ||
-    document.querySelector(".nav-links");
+    .machine-content h3 {
+        font-size:24px;
+    }
 
-  if(menuToggle && mobileMenu){
-    menuToggle.addEventListener("click", function(){
-      mobileMenu.classList.toggle("active");
-      menuToggle.classList.toggle("active");
-    });
+    .owner-image {
+        height:300px;
+    }
 
-    mobileMenu.querySelectorAll("a").forEach(function(link){
-      link.addEventListener("click", function(){
-        mobileMenu.classList.remove("active");
-        menuToggle.classList.remove("active");
-      });
-    });
-  }
+    .contact-info,
+    .contact-form-box {
+        padding:20px;
+    }
 
-  /* PHOTO MANAGER MODAL */
-  const photoModal = document.getElementById("photoModal");
-  const openPhotoManager = document.getElementById("openPhotoManager");
-  const closePhotoManager = document.getElementById("closePhotoManager");
+}
 
-  if(openPhotoManager && photoModal){
-    openPhotoManager.addEventListener("click", function(){
-      photoModal.classList.add("active");
-    });
-  }
 
-  if(closePhotoManager && photoModal){
-    closePhotoManager.addEventListener("click", function(){
-      photoModal.classList.remove("active");
-    });
-  }
+/* REDUCED MOTION ACCESSIBILITY */
 
-  if(photoModal){
-    photoModal.addEventListener("click", function(event){
-      if(event.target === photoModal){
-        photoModal.classList.remove("active");
-      }
-    });
-  }
+@media(prefers-reduced-motion:reduce) {
 
-  /* IMAGE UPLOAD PREVIEW */
-  const imageSlots = [
-    "img-showroom",
-    "img-hero-shades",
-    "img-coils",
-    "img-hero-yard",
-    "img-prod1",
-    "img-prod2",
-    "img-prod3",
-    "img-prod4",
-    "img-prod5",
-    "img-prod6",
-    "img-cnc",
-    "img-roll",
-    "img-owner"
-  ];
+    html {
+        scroll-behavior:auto;
+    }
 
-  const imageObjectURLs = {};
+    *,
+    *::before,
+    *::after {
+        animation-duration:.01ms !important;
+        animation-iteration-count:1 !important;
+        transition-duration:.01ms !important;
+    }
 
-  imageSlots.forEach(function(slot){
+}
 
-    const input = document.getElementById("file-" + slot);
-    const status = document.getElementById("status-" + slot);
+</style>
 
-    if(!input) return;
 
-    input.addEventListener("change", function(){
+<script>
+/* ==========================================
+GLOBAL WEBSITE INTERACTIONS
+========================================== */
 
-      const file = input.files && input.files[0];
-      if(!file) return;
+document.addEventListener("DOMContentLoaded", function() {
 
-      if(!file.type.startsWith("image/")){
-        alert("Please select a valid image.");
-        input.value = "";
-        return;
-      }
+    // Smooth internal navigation
 
-            if(imageObjectURLs[slot]){
-        URL.revokeObjectURL(imageObjectURLs[slot]);
-      }
+    document.querySelectorAll('a[href^="#"]').forEach(function(link) {
 
-      const objectURL = URL.createObjectURL(file);
-      imageObjectURLs[slot] = objectURL;
+        link.addEventListener("click", function(event) {
 
-      if(slot === "img-hero-shades" ||
-         slot === "img-coils" ||
-         slot === "img-hero-yard"){
+            const targetID = this.getAttribute("href");
 
-        const heroBackgrounds =
-          document.querySelectorAll(".hero-slide .hero-background");
+            if (!targetID || targetID === "#") return;
 
-        const heroIndex = {
-          "img-hero-shades": 0,
-          "img-coils": 1,
-          "img-hero-yard": 2
-        }[slot];
+            const target = document.querySelector(targetID);
 
-        if(heroBackgrounds[heroIndex]){
-          heroBackgrounds[heroIndex].style.backgroundImage =
-            "url('" + objectURL + "')";
-        }
+            if (target) {
+                event.preventDefault();
 
-      }else{
+                target.scrollIntoView({
+                    behavior:"smooth",
+                    block:"start"
+                });
+            }
 
-        const imageElement = document.getElementById(slot);
-
-        if(imageElement){
-          imageElement.src = objectURL;
-          imageElement.style.display = "block";
-        }else{
-          const backgroundElement =
-            document.querySelector('[data-image-slot="' + slot + '"]');
-
-          if(backgroundElement){
-            backgroundElement.style.backgroundImage =
-              "url('" + objectURL + "')";
-          }
-        }
-      }
-
-      if(status){
-        status.textContent = "✓ " + file.name + " loaded for preview";
-      }
-    });
-  });
-
-  /* VIDEO UPLOAD PREVIEW */
-  const videoInput = document.getElementById("factoryVideoFiles");
-  const videoStatus = document.getElementById("videoUploadStatus");
-
-  const videoObjectURLs = [];
-
-  if(videoInput){
-    videoInput.addEventListener("change", function(){
-
-      const files = Array.from(videoInput.files || [])
-        .filter(function(file){
-          return file.type.startsWith("video/");
         });
 
-      if(files.length > 3){
-        alert("Please select a maximum of 3 videos.");
-        videoInput.value = "";
-        return;
-      }
+    });
 
-      if(files.length === 0){
-        if(videoStatus){
-          videoStatus.textContent = "No valid videos selected.";
-        }
-        return;
-      }
 
-      videoObjectURLs.forEach(function(url){
-        URL.revokeObjectURL(url);
-      });
-      videoObjectURLs.length = 0;
+    // Update footer year
 
-      files.forEach(function(file, index){
+    const year = document.getElementById("footerYear");
 
-        const video = document.getElementById("vid-" + (index + 1));
+    if (year) {
+        year.textContent = new Date().getFullYear();
+    }
 
-        if(!video) return;
 
-        const objectURL = URL.createObjectURL(file);
-        videoObjectURLs.push(objectURL);
+    // Handle broken image URLs
 
-        video.pause();
-        video.removeAttribute("src");
+    document.querySelectorAll("img").forEach(function(img) {
 
-        const oldSources = video.querySelectorAll("source");
-        oldSources.forEach(function(source){
-          source.remove();
+        img.addEventListener("error", function() {
+
+            this.style.opacity = "0.35";
+            this.alt = "Image currently unavailable";
+
         });
 
-        video.src = objectURL;
-        video.load();
-      });
-
-      if(videoStatus){
-        videoStatus.textContent =
-          "✓ " + files.length + " video(s) loaded for preview.";
-      }
     });
-  }
 
 });
 </script>
 
-<!-- ================= PART 5 END ================= -->
-
-</body>
-</html>
+<!-- ==========================================
+END OF PART 16
+========================================== --> 
+    
